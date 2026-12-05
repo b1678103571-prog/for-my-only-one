@@ -8,127 +8,180 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content="#14081f" />
+    <meta name="theme-color" content="#0b0614" />
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🎀</text></svg>"
     />
-    <title>For my only one · Hello Kitty 盲盒星河</title>
-    <meta name="description" content="送给独一无二的你：81 只 Hello Kitty 浪漫限定盲盒宇宙" />
-    <script type="module" crossorigin src="./assets/index-B7JODmUF.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-mAh-uOQs.css">
+    <title>For my only one · Hello Kitty 浪漫盲盒星河</title>
+    <meta name="description" content="送给独一无二的你 · 81 只 Hello Kitty 浪漫限定盲盒宇宙" />
+    <style>#boot-curtain{z-index:99;background:radial-gradient(circle at 50% 42%,#291136 0%,#0b0614 78%);flex-direction:column;justify-content:center;align-items:center;gap:16px;transition:opacity .32s,visibility .32s;display:flex;position:fixed;inset:0}#boot-curtain.gone{opacity:0;visibility:hidden;pointer-events:none}.boot-ring{border:1.5px solid #ffc6e240;border-top-color:#ffd7a6;border-radius:50%;justify-content:center;align-items:center;width:58px;height:58px;animation:1.4s linear infinite bootSpin;display:flex}.boot-text{letter-spacing:1.2px;color:#ffe3f1;font-family:Georgia,Times New Roman,serif;font-size:20px;font-style:italic}@keyframes bootSpin{to{transform:rotate(360deg)}}</style>
+    <script type="module" crossorigin src="./assets/index-D-QxB05E.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D7tbYwzg.css">
   </head>
-  <body>
+  <body style="background:#0b0614;">
+    <!-- 0ms 首屏粉金加载幕 -->
+    <div id="boot-curtain">
+      <div class="boot-ring"></div>
+      <div class="boot-text">For my only one</div>
+    </div>
+
     <div id="app">
-      <!-- 3D WebGL 画布容器 -->
+      <!-- 3D WebGL 画布 -->
       <div id="canvas-container"></div>
 
-      <!-- 开场拆盲盒氛围覆盖层 -->
+      <!-- 电影级淡入淡出柔幕 -->
+      <div id="cinema-fade" class="cinema-fade"></div>
+
+      <!-- 开场水晶盲盒穹顶仪式层 -->
       <div id="intro-overlay" class="intro-overlay">
         <div class="intro-header">
-          <div class="intro-tag">POP SERIES · LIMITED EDITION</div>
+          <div class="intro-tag">POP SERIES · 81 LIMITED FIGURES</div>
           <h1 class="intro-title">For my only one</h1>
-          <p class="intro-sub">81 只 Hello Kitty 浪漫限定盲盒宇宙</p>
+          <p class="intro-sub">十款 Hello Kitty 浪漫限定盲盒 · 含 1/81 粉水晶隐藏款</p>
         </div>
 
         <div class="intro-footer">
           <button id="btn-unbox" class="unbox-btn" type="button">
-            <span class="unbox-btn-glow"></span>
-            <span class="unbox-icon">🎀</span>
-            <span>点击拆开专属盲盒</span>
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 12c-2.8-3.2-7-4-8.2-1.2-1 2.4 1.6 5.2 4.8 4.4 1.5-.4 2.6-1.6 3.4-3.2z"/>
+              <path d="M12 12c2.8-3.2 7-4 8.2-1.2 1 2.4-1.6 5.2-4.8 4.4-1.5-.4-2.6-1.6-3.4-3.2z"/>
+              <circle cx="12" cy="12" r="2.1"/>
+              <path d="M10.5 14l-2.3 5.5M13.5 14l2.3 5.5"/>
+            </svg>
+            <span>轻触开启水晶盲盒</span>
           </button>
-          <p class="intro-hint">建议打开手机声音 · BGM: Only One (Piano Ver.)</p>
+          <p class="intro-hint">开启手机声音体验更佳 · BGM: BoA — Only One</p>
         </div>
       </div>
 
-      <!-- 自由互动玻璃拟态 UI 层 -->
+      <!-- v2.0 极简奢华无 Emoji 悬浮交互层（85%+ 画面留给 3D 浪漫世界！） -->
       <div id="hud-layer" class="hud-layer hidden">
-        <!-- 顶部安全区工具栏 -->
         <header class="top-bar">
-          <div class="top-left">
-            <button id="btn-catalog" class="glass-pill counter-pill" type="button" title="盲盒图鉴">
-              <span class="kitty-dot">🎀</span>
-              <span class="count-num">81</span>
-              <span class="divider"></span>
-              <span class="catalog-label">图鉴 <strong id="discovered-count">0</strong>/10</span>
-            </button>
-          </div>
+          <!-- 左上：极简 81 盲盒图鉴徽章 -->
+          <button id="btn-catalog" class="glass-pill counter-pill" type="button" aria-label="打开盲盒图鉴">
+            <svg class="svg-ico gold-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.2 5.4L20 10l-4.5 3.6L17 19.5 12 16.2 7 19.5l1.5-5.9L4 10l5.8-1.6L12 3z"/>
+            </svg>
+            <span class="count-num">81</span>
+            <span class="divider"></span>
+            <span class="catalog-label">图鉴 <strong id="discovered-count">0</strong>/10</span>
+          </button>
 
+          <!-- 右上：极简线框控制组 -->
           <div class="top-right">
-            <button id="btn-cinema" class="glass-pill cinema-btn" type="button" title="一键22秒朋友圈大片模式">
-              <span>🎬</span>
-              <span>朋友圈大片</span>
+            <button id="btn-cinema" class="glass-pill cinema-btn" type="button" aria-label="朋友圈大片模式">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="7,5 19,12 7,19"/>
+              </svg>
+              <span>大片模式</span>
             </button>
-            <button id="btn-poster" class="glass-icon-btn" type="button" title="生成拍立得海报">📸</button>
-            <button id="btn-memories" class="glass-icon-btn active" type="button" title="显示/隐藏漂浮情话卡">💌</button>
-            <button id="btn-music" class="glass-icon-btn active" type="button" title="音乐开关">🎵</button>
+
+            <div class="palette-wrap">
+              <button id="btn-palette" class="glass-icon-btn" type="button" aria-label="切换星河色盘">
+                <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="9.2" cy="9.5" r="1.2" fill="currentColor"/>
+                  <circle cx="14.8" cy="9.5" r="1.2" fill="currentColor"/>
+                  <circle cx="15.2" cy="14.5" r="1.2" fill="currentColor"/>
+                  <circle cx="8.8" cy="14.5" r="1.2" fill="currentColor"/>
+                </svg>
+              </button>
+              <div id="palette-popover" class="palette-popover hidden">
+                <div id="theme-swatches" class="swatch-grid"></div>
+              </div>
+            </div>
+
+            <button id="btn-poster" class="glass-icon-btn" type="button" aria-label="保存拍立得海报">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8a2 2 0 0 1 2-2h2.2l1.4-2h4.8l1.4 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"/>
+                <circle cx="12" cy="13" r="3.6"/>
+              </svg>
+            </button>
+
+            <button id="btn-music" class="glass-icon-btn active" type="button" aria-label="音乐开关">
+              <svg class="svg-ico ico-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V6l11-2v12"/>
+                <circle cx="6.5" cy="18" r="2.5"/>
+                <circle cx="17.5" cy="16" r="2.5"/>
+              </svg>
+            </button>
           </div>
         </header>
 
-        <!-- 左侧浪漫调色盘 -->
-        <aside class="left-rail">
-          <div id="theme-swatches" class="glass-rail"></div>
-        </aside>
-
-        <!-- 右侧丝滑缩放滑块 -->
-        <aside class="right-rail">
-          <div class="glass-rail zoom-rail">
-            <span class="zoom-sign">+</span>
-            <input
-              id="zoom-slider"
-              class="zoom-slider"
-              type="range"
-              min="0"
-              max="100"
-              value="26"
-              aria-label="缩放视角"
-            />
-            <span class="zoom-sign">−</span>
-          </div>
-        </aside>
-
-        <!-- 底部形态切换胶囊栏 -->
+        <!-- 底部极简悬浮胶囊栏（无花哨 Emoji，全玫瑰金细线 SVG） -->
         <footer class="bottom-bar">
-          <div class="tip-pill" id="interactive-tip">✨ 轻点任意 Kitty 拆开盲盒身份卡 · 双击放粉色流星雨</div>
+          <div class="tip-pill" id="interactive-tip">轻点任意 Kitty 查看 3D 盲盒身份卡 · 双击星河放流星雨</div>
           <div class="glass-dock">
             <button class="dock-btn active" data-formation="tree" type="button">
-              <span class="dock-ico">🎄</span>
+              <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l-5.5 7.5h3L5.5 16h13l-4-5.5h3L12 3z"/>
+                <path d="M12 16v5M9.5 21h5"/>
+              </svg>
               <span class="dock-txt">星河树</span>
             </button>
             <button class="dock-btn" data-formation="heart" type="button">
-              <span class="dock-ico">💖</span>
+              <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20.5s-7.5-4.7-9.2-9.1C1.4 7.8 4.2 4.5 7.7 4.5c1.9 0 3.5 1 4.3 2.5.8-1.5 2.4-2.5 4.3-2.5 3.5 0 6.3 3.3 4.9 6.9-1.7 4.4-9.2 9.1-9.2 9.1z"/>
+              </svg>
               <span class="dock-txt">3D爱心</span>
             </button>
             <button class="dock-btn" data-formation="orbit" type="button">
-              <span class="dock-ico">🪐</span>
-              <span class="dock-txt">浪漫星环</span>
+              <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-22 12 12)"/>
+              </svg>
+              <span class="dock-txt">星环</span>
             </button>
             <button class="dock-btn" data-formation="bow" type="button">
-              <span class="dock-ico">🎀</span>
+              <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 11c-2.8-3.2-7-4-8.2-1.2-1 2.4 1.6 5.2 4.8 4.4 1.5-.4 2.6-1.6 3.4-3.2z"/>
+                <path d="M12 11c2.8-3.2 7-4 8.2-1.2 1 2.4-1.6 5.2-4.8 4.4-1.5-.4-2.6-1.6-3.4-3.2z"/>
+                <circle cx="12" cy="11" r="1.9"/>
+                <path d="M10.6 13l-2.4 6M13.4 13l2.4 6"/>
+              </svg>
               <span class="dock-txt">蝴蝶结</span>
             </button>
             <div class="dock-sep"></div>
-            <button id="btn-meteor" class="dock-btn meteor-btn" type="button">
-              <span class="dock-ico">🌠</span>
+            <button id="btn-meteor" class="dock-btn" type="button" aria-label="流星雨">
+              <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 5l-9 9"/>
+                <path d="M14 5l-6 6"/>
+                <path d="M19 10l-4 4"/>
+                <path d="M8 15l1.2 2.8L12 19l-2.8 1.2L8 23l-1.2-2.8L4 19l2.8-1.2L8 15z"/>
+              </svg>
               <span class="dock-txt">流星雨</span>
             </button>
           </div>
         </footer>
       </div>
 
-      <!-- 🎬 朋友圈大片纯净电影字幕层（自动放映时仅保留干净电影诗意字幕） -->
+      <!-- 🎬 朋友圈大片纯净电影字幕层 -->
       <div id="cinema-overlay" class="cinema-overlay hidden">
         <div class="cinema-top-brand">
           <div class="cinema-main-title" id="cinema-title">For my only one</div>
           <div class="cinema-sub-title" id="cinema-sub"></div>
         </div>
-        <div class="cinema-exit-hint" id="cinema-exit-hint">轻触屏幕返回自由互动</div>
+        <div class="cinema-exit-hint" id="cinema-exit-hint">轻触屏幕返回自由探索</div>
+      </div>
+
+      <!-- 3-2-1 贴心录屏准备倒计时弹窗 -->
+      <div id="countdown-modal" class="modal-backdrop hidden">
+        <div class="countdown-card">
+          <div class="countdown-label">FRIENDS MOMENTS CINEMA</div>
+          <div id="countdown-num" class="countdown-num">3</div>
+          <p class="countdown-desc">现在可下拉 iPhone 控制中心开启录屏<br/>即将按《Only One》原曲毫秒级卡点开演</p>
+          <div class="countdown-actions">
+            <button id="btn-countdown-now" class="cd-primary" type="button">立即开演</button>
+            <button id="btn-countdown-cancel" class="cd-secondary" type="button">取消</button>
+          </div>
+        </div>
       </div>
 
       <!-- 轻提示 Toast -->
       <div id="toast" class="toast"></div>
 
-      <!-- 🃏 泡泡玛特盲盒身份卡弹窗 -->
+      <!-- 🃏 POP MART 实体级 3D 盲盒身份卡 -->
       <div id="kitty-modal" class="modal-backdrop hidden">
         <div id="kitty-card" class="id-card">
           <button class="modal-close" id="close-kitty-modal" type="button" aria-label="关闭">✕</button>
@@ -136,7 +189,10 @@
             <span class="id-code" id="card-code">NO.01</span>
             <span class="id-rarity" id="card-rarity">常规限定款</span>
           </div>
-          <div class="id-emblem" id="card-emblem">🎀</div>
+          <div class="id-portrait-stage">
+            <div class="id-portrait-halo"></div>
+            <img id="card-portrait" class="id-portrait-img" alt="Hello Kitty 3D 盲盒定妆照" />
+          </div>
           <h2 class="id-name" id="card-name">经典甜心</h2>
           <p class="id-en" id="card-en">Classic Sweetheart</p>
           <div class="id-divider"></div>
@@ -148,7 +204,7 @@
         </div>
       </div>
 
-      <!-- 📚 十款全系列盲盒图鉴弹窗 -->
+      <!-- 📚 POP MART 十款 3D 盲盒图鉴墙 -->
       <div id="catalog-modal" class="modal-backdrop hidden">
         <div class="catalog-sheet">
           <div class="catalog-header">
@@ -162,24 +218,12 @@
         </div>
       </div>
 
-      <!-- 💌 漂浮浪漫拍立得情话卡弹窗 -->
-      <div id="memory-modal" class="modal-backdrop hidden">
-        <div class="memory-polaroid">
-          <button class="modal-close dark" id="close-memory-modal" type="button">✕</button>
-          <div id="memory-art" class="memory-art">
-            <span id="memory-icon" class="memory-art-icon">🎀</span>
-          </div>
-          <h3 id="memory-title" class="memory-title">For my only one</h3>
-          <p id="memory-sub" class="memory-sub"></p>
-        </div>
-      </div>
-
-      <!-- 📸 一键拍立得高清海报预览弹窗 -->
+      <!-- 📸 高定拍立得海报预览 -->
       <div id="poster-modal" class="modal-backdrop hidden">
         <div class="poster-sheet">
           <button class="modal-close" id="close-poster-modal" type="button">✕</button>
-          <img id="poster-img" class="poster-img" alt="For my only one 海报" />
-          <p class="poster-tip">✨ 长按上方海报即可保存相册，直接发朋友圈 ✨</p>
+          <img id="poster-img" class="poster-img" alt="For my only one 专属海报" />
+          <p class="poster-tip">长按上方海报存储到相册，可直接发朋友圈</p>
         </div>
       </div>
     </div>
