@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#14081f" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🎀</text></svg>"
+    />
+    <title>For my only one · Hello Kitty 盲盒星河</title>
+    <meta name="description" content="送给独一无二的你：81 只 Hello Kitty 浪漫限定盲盒宇宙" />
+    <script type="module" crossorigin src="./assets/index-UWjAHXgZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-De8autFf.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D WebGL 画布容器 -->
+      <div id="canvas-container"></div>
+
+      <!-- 开场拆盲盒氛围覆盖层 -->
+      <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-header">
+          <div class="intro-tag">POP SERIES · LIMITED EDITION</div>
+          <h1 class="intro-title">For my only one</h1>
+          <p class="intro-sub">81 只 Hello Kitty 浪漫限定盲盒宇宙</p>
+        </div>
+
+        <div class="intro-footer">
+          <button id="btn-unbox" class="unbox-btn" type="button">
+            <span class="unbox-btn-glow"></span>
+            <span class="unbox-icon">🎀</span>
+            <span>点击拆开专属盲盒</span>
+          </button>
+          <p class="intro-hint">建议打开手机声音 · BGM: Only One (Piano Ver.)</p>
+        </div>
+      </div>
+
+      <!-- 自由互动玻璃拟态 UI 层 -->
+      <div id="hud-layer" class="hud-layer hidden">
+        <!-- 顶部安全区工具栏 -->
+        <header class="top-bar">
+          <div class="top-left">
+            <button id="btn-catalog" class="glass-pill counter-pill" type="button" title="盲盒图鉴">
+              <span class="kitty-dot">🎀</span>
+              <span class="count-num">81</span>
+              <span class="divider"></span>
+              <span class="catalog-label">图鉴 <strong id="discovered-count">0</strong>/10</span>
+            </button>
+          </div>
+
+          <div class="top-right">
+            <button id="btn-cinema" class="glass-pill cinema-btn" type="button" title="一键22秒朋友圈大片模式">
+              <span>🎬</span>
+              <span>朋友圈大片</span>
+            </button>
+            <button id="btn-poster" class="glass-icon-btn" type="button" title="生成拍立得海报">📸</button>
+            <button id="btn-memories" class="glass-icon-btn active" type="button" title="显示/隐藏漂浮情话卡">💌</button>
+            <button id="btn-music" class="glass-icon-btn active" type="button" title="音乐开关">🎵</button>
+          </div>
+        </header>
+
+        <!-- 左侧浪漫调色盘 -->
+        <aside class="left-rail">
+          <div id="theme-swatches" class="glass-rail"></div>
+        </aside>
+
+        <!-- 右侧丝滑缩放滑块 -->
+        <aside class="right-rail">
+          <div class="glass-rail zoom-rail">
+            <span class="zoom-sign">+</span>
+            <input
+              id="zoom-slider"
+              class="zoom-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="26"
+              aria-label="缩放视角"
+            />
+            <span class="zoom-sign">−</span>
+          </div>
+        </aside>
+
+        <!-- 底部形态切换胶囊栏 -->
+        <footer class="bottom-bar">
+          <div class="tip-pill" id="interactive-tip">✨ 轻点任意 Kitty 拆开盲盒身份卡 · 双击放粉色流星雨</div>
+          <div class="glass-dock">
+            <button class="dock-btn active" data-formation="tree" type="button">
+              <span class="dock-ico">🎄</span>
+              <span class="dock-txt">星河树</span>
+            </button>
+            <button class="dock-btn" data-formation="heart" type="button">
+              <span class="dock-ico">💖</span>
+              <span class="dock-txt">3D爱心</span>
+            </button>
+            <button class="dock-btn" data-formation="orbit" type="button">
+              <span class="dock-ico">🪐</span>
+              <span class="dock-txt">浪漫星环</span>
+            </button>
+            <button class="dock-btn" data-formation="bow" type="button">
+              <span class="dock-ico">🎀</span>
+              <span class="dock-txt">蝴蝶结</span>
+            </button>
+            <div class="dock-sep"></div>
+            <button id="btn-meteor" class="dock-btn meteor-btn" type="button">
+              <span class="dock-ico">🌠</span>
+              <span class="dock-txt">流星雨</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+
+      <!-- 🎬 朋友圈大片纯净电影字幕层（自动放映时仅保留干净电影诗意字幕） -->
+      <div id="cinema-overlay" class="cinema-overlay hidden">
+        <div class="cinema-top-brand">
+          <div class="cinema-main-title" id="cinema-title">For my only one</div>
+          <div class="cinema-sub-title" id="cinema-sub"></div>
+        </div>
+        <div class="cinema-exit-hint" id="cinema-exit-hint">轻触屏幕返回自由互动</div>
+      </div>
+
+      <!-- 轻提示 Toast -->
+      <div id="toast" class="toast"></div>
+
+      <!-- 🃏 泡泡玛特盲盒身份卡弹窗 -->
+      <div id="kitty-modal" class="modal-backdrop hidden">
+        <div id="kitty-card" class="id-card">
+          <button class="modal-close" id="close-kitty-modal" type="button" aria-label="关闭">✕</button>
+          <div class="id-card-top">
+            <span class="id-code" id="card-code">NO.01</span>
+            <span class="id-rarity" id="card-rarity">常规限定款</span>
+          </div>
+          <div class="id-emblem" id="card-emblem">🎀</div>
+          <h2 class="id-name" id="card-name">经典甜心</h2>
+          <p class="id-en" id="card-en">Classic Sweetheart</p>
+          <div class="id-divider"></div>
+          <p class="id-quote" id="card-quote"></p>
+          <div class="id-footer">
+            <span>For my only one</span>
+            <span id="card-progress">已收集 1 / 10</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 📚 十款全系列盲盒图鉴弹窗 -->
+      <div id="catalog-modal" class="modal-backdrop hidden">
+        <div class="catalog-sheet">
+          <div class="catalog-header">
+            <div>
+              <h3>Only One 盲盒图鉴</h3>
+              <p>9 款常规限定 + 1/81 绝版粉水晶隐藏款</p>
+            </div>
+            <button class="modal-close" id="close-catalog-modal" type="button">✕</button>
+          </div>
+          <div id="catalog-grid" class="catalog-grid"></div>
+        </div>
+      </div>
+
+      <!-- 💌 漂浮浪漫拍立得情话卡弹窗 -->
+      <div id="memory-modal" class="modal-backdrop hidden">
+        <div class="memory-polaroid">
+          <button class="modal-close dark" id="close-memory-modal" type="button">✕</button>
+          <div id="memory-art" class="memory-art">
+            <span id="memory-icon" class="memory-art-icon">🎀</span>
+          </div>
+          <h3 id="memory-title" class="memory-title">For my only one</h3>
+          <p id="memory-sub" class="memory-sub"></p>
+        </div>
+      </div>
+
+      <!-- 📸 一键拍立得高清海报预览弹窗 -->
+      <div id="poster-modal" class="modal-backdrop hidden">
+        <div class="poster-sheet">
+          <button class="modal-close" id="close-poster-modal" type="button">✕</button>
+          <img id="poster-img" class="poster-img" alt="For my only one 海报" />
+          <p class="poster-tip">✨ 长按上方海报即可保存相册，直接发朋友圈 ✨</p>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
